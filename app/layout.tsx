@@ -4,13 +4,13 @@ import { LanguageProvider } from "./providers";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zidlyweb.com"),
-  title: "zidlyweb | Freelance Web Developer in Algeria",
+  title: "ZidlyWeb · Web Development Agency",
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
   },
   description:
-    "Professional, modern, mobile-responsive websites for small businesses, entrepreneurs, and startups. One-page sites, business websites, e-commerce stores, redesigns, and SEO optimization.",
+    "Modern, fast, mobile-responsive websites that help your business grow. Landing pages, business sites, e-commerce stores, redesigns, and SEO.",
   keywords: [
     "web developer Algeria",
     "freelance web developer",
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "zidlyweb" }],
   openGraph: {
-    title: "zidlyweb | Freelance Web Developer in Algeria",
+    title: "ZidlyWeb · Web Development Agency",
     description:
-      "Professional websites that help your business grow. Modern, fast, mobile-responsive, and SEO-friendly web development.",
+      "Modern, fast, mobile-responsive websites that help your business grow. Landing pages, business sites, e-commerce stores, redesigns, and SEO.",
     type: "website",
     locale: "en_US",
     url: "https://zidlyweb.com",
@@ -35,15 +35,15 @@ export const metadata: Metadata = {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "zidlyweb - Freelance Web Developer",
+        alt: "ZidlyWeb - Web Development Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "zidlyweb | Freelance Web Developer in Algeria",
+    title: "ZidlyWeb · Web Development Agency",
     description:
-      "Professional websites that help your business grow. Modern, fast, mobile-responsive, and SEO-friendly web development.",
+      "Modern, fast, mobile-responsive websites that help your business grow. Landing pages, business sites, e-commerce stores, redesigns, and SEO.",
     images: ["/og-image.svg"],
   },
 };
