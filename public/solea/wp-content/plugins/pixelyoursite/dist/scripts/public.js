@@ -1,4 +1,4 @@
-/* global pysOptions */
+﻿/* global pysOptions */
 
 
 ! function ($, options) {
@@ -225,8 +225,8 @@
 
             url = url.replace(/(https?:\/\/)?(www.)?/i, '');
 
-            if (url.indexOf('../../../../../') !== -1) {
-                return url.split('../../../../../')[0];
+            if (url.indexOf('../') !== -1) {
+                return url.split('../')[0];
             }
 
             return url;
@@ -510,8 +510,8 @@
                     let duration = options.last_visit_duration * 60000
                     var now = new Date();
                     now.setTime(now.getTime() + duration);
-                    Cookies.set('pys_session_limit', true,{ expires: now, path: '../../../../../',domain: domain })
-                    Cookies.set('pys_start_session', true,{path: '../../../../../',domain: domain});
+                    Cookies.set('pys_session_limit', true,{ expires: now, path: '../',domain: domain })
+                    Cookies.set('pys_start_session', true,{path: '../',domain: domain});
                 }
 
                 if (options.ajaxForServerEvent && !Cookies.get('pbid') && Facebook.isEnabled()) {
@@ -525,7 +525,7 @@
                             if (res.data && res.data.pbid != false && options.send_external_id) {
                                 if(!(options.cookie.disabled_all_cookie || options.cookie.externalID_disabled_by_api)){
                                     var expires = parseInt(options.external_id_expire || 180);
-                                    Cookies.set('pbid', res.data.pbid, { expires: expires, path: '../../../../../',domain: domain });
+                                    Cookies.set('pbid', res.data.pbid, { expires: expires, path: '../',domain: domain });
                                 }
 
                                 if(options.hasOwnProperty('facebook')) {
@@ -540,7 +540,7 @@
                 } else if (Cookies.get('pbid') && Facebook.isEnabled()){
                     if(Facebook.advancedMatching() && Facebook.advancedMatching().external_id && !(options.cookie.disabled_all_cookie || options.cookie.externalID_disabled_by_api)){
                         let expires = parseInt(options.external_id_expire || 180);
-                        Cookies.set('pbid', Facebook.advancedMatching().external_id, { expires: expires, path: '../../../../../',domain: domain });
+                        Cookies.set('pbid', Facebook.advancedMatching().external_id, { expires: expires, path: '../',domain: domain });
                     }
                 }
 
@@ -553,7 +553,7 @@
 
                         if(!options.cookie.disabled_first_visit_cookie)
                         {
-                            Cookies.set('pys_first_visit', true, { expires: expires, path: '../../../../../',domain: domain });
+                            Cookies.set('pys_first_visit', true, { expires: expires, path: '../',domain: domain });
                         }
                         else {
                             Cookies.remove('pys_first_visit')
@@ -561,7 +561,7 @@
 
                         if(!options.cookie.disabled_trafficsource_cookie)
                         {
-                            Cookies.set('pysTrafficSource', getTrafficSource(), { expires: expires,path: '../../../../../',domain: domain });
+                            Cookies.set('pysTrafficSource', getTrafficSource(), { expires: expires,path: '../',domain: domain });
                         }
                         else {
                             Cookies.remove('pysTrafficSource')
@@ -569,7 +569,7 @@
 
                         if(!options.cookie.disabled_landing_page_cookie)
                         {
-                            Cookies.set('pys_landing_page',landing,{ expires: expires,path: '../../../../../',domain: domain });
+                            Cookies.set('pys_landing_page',landing,{ expires: expires,path: '../',domain: domain });
                         }
                         else {
                             Cookies.remove('pys_landing_page')
@@ -579,7 +579,7 @@
                         {
                             $.each(utmTerms, function (index, name) {
                                 if (queryVars.hasOwnProperty(name)) {
-                                    Cookies.set('pys_' + name, queryVars[name], { expires: expires,path: '../../../../../',domain: domain });
+                                    Cookies.set('pys_' + name, queryVars[name], { expires: expires,path: '../',domain: domain });
                                 } else {
                                     Cookies.remove('pys_' + name)
                                 }
@@ -595,7 +595,7 @@
                         {
                             $.each(utmId,function(index,name) {
                                 if (queryVars.hasOwnProperty(name)) {
-                                    Cookies.set('pys_' + name, queryVars[name], { expires: expires,path: '../../../../../',domain: domain });
+                                    Cookies.set('pys_' + name, queryVars[name], { expires: expires,path: '../',domain: domain });
                                 } else {
                                     Cookies.remove('pys_' + name)
                                 }
@@ -612,7 +612,7 @@
                     if(isNewSession && (!options.cookie.disabled_all_cookie)) {
                         if(!options.cookie.disabled_trafficsource_cookie)
                         {
-                            Cookies.set('last_pysTrafficSource', getTrafficSource(), { expires: expires,path: '../../../../../',domain: domain });
+                            Cookies.set('last_pysTrafficSource', getTrafficSource(), { expires: expires,path: '../',domain: domain });
                         }
                         else {
                             Cookies.remove('last_pysTrafficSource')
@@ -620,7 +620,7 @@
 
                         if(!options.cookie.disabled_landing_page_cookie)
                         {
-                            Cookies.set('last_pys_landing_page',landing,{ expires: expires,path: '../../../../../',domain: domain });
+                            Cookies.set('last_pys_landing_page',landing,{ expires: expires,path: '../',domain: domain });
                         }
                         else {
                             Cookies.remove('last_pys_landing_page')
@@ -630,7 +630,7 @@
                         {
                             $.each(utmTerms, function (index, name) {
                                 if (queryVars.hasOwnProperty(name)) {
-                                    Cookies.set('last_pys_' + name, queryVars[name], { expires: expires,path: '../../../../../',domain: domain });
+                                    Cookies.set('last_pys_' + name, queryVars[name], { expires: expires,path: '../',domain: domain });
                                 } else {
                                     Cookies.remove('last_pys_' + name)
                                 }
@@ -646,7 +646,7 @@
                         {
                             $.each(utmId,function(index,name) {
                                 if (queryVars.hasOwnProperty(name)) {
-                                    Cookies.set('last_pys_' + name, queryVars[name], { expires: expires,path: '../../../../../',domain: domain });
+                                    Cookies.set('last_pys_' + name, queryVars[name], { expires: expires,path: '../',domain: domain });
                                 } else {
                                     Cookies.remove('last_pys_' + name)
                                 }
@@ -774,7 +774,7 @@
                 // Get platform-specific REST API configuration
                 switch (platform) {
                     case 'facebook':
-                        restApiUrl = window.pysFacebookRest ? window.pysFacebookRest.restApiUrl : '../../../../../wp-json/pys-facebook/v1/event';
+                        restApiUrl = window.pysFacebookRest ? window.pysFacebookRest.restApiUrl : 'wp-json/pys-facebook/v1/event';
                         break;
                     default:
                         console.error('PYS: Unknown platform for REST API:', platform);
@@ -1186,7 +1186,7 @@
                     const j = d.createElement(s);
                     const dl = l !== 'dataLayer' ? '&l=' + l : '';
                     j.async = true;
-                    j.src = 'https://' + domain + '../../../../../' + loader + '.js?id=' + i + dl;
+                    j.src = 'https://' + domain + '../' + loader + '.js?id=' + i + dl;
                     if (gtm_auth && gtm_preview) {
                         j.src += '&gtm_auth=' + gtm_auth + '&gtm_preview=' + gtm_preview + '&gtm_cookies_win=x';
                     }
@@ -1771,7 +1771,7 @@
 
             setupGDPRData: function ( consent ) {
                 consent = window.btoa( JSON.stringify( consent ) );
-                Cookies.set( 'pys_consent', consent, { expires: 365, path: '../../../../../', domain: domain } );
+                Cookies.set( 'pys_consent', consent, { expires: 365, path: '../', domain: domain } );
             },
 
             /**
@@ -1783,7 +1783,7 @@
                 // Remove anchor, query string and everything before last slash
                 link = link.substring(0, (link.indexOf("#") === -1) ? link.length : link.indexOf("#"));
                 link = link.substring(0, (link.indexOf("?") === -1) ? link.length : link.indexOf("?"));
-                link = link.substring(link.lastIndexOf("../../../../../") + 1, link.length);
+                link = link.substring(link.lastIndexOf("../") + 1, link.length);
 
                 // If there's a period left in the URL, then there's a extension
                 if (link.length > 0 && link.indexOf('.') !== -1) {
@@ -1799,7 +1799,7 @@
                 // Remove anchor, query string and everything before last slash
                 link = link.substring(0, (link.indexOf("#") === -1) ? link.length : link.indexOf("#"));
                 link = link.substring(0, (link.indexOf("?") === -1) ? link.length : link.indexOf("?"));
-                link = link.substring(link.lastIndexOf("../../../../../") + 1, link.length);
+                link = link.substring(link.lastIndexOf("../") + 1, link.length);
 
                 // If there's a period left in the URL, then there's a extension
                 if (link.length > 0 && link.indexOf('.') !== -1) {
@@ -2124,11 +2124,11 @@
 
                 let expires = parseInt(options.cookie_duration);
                 if(!Cookies.get('_fbp')) {
-                    Cookies.set('_fbp',genereateFbp(),  { expires: expires,path: '../../../../../',domain: domain });
+                    Cookies.set('_fbp',genereateFbp(),  { expires: expires,path: '../',domain: domain });
                 }
 
                 if(getUrlParameter('fbclid')) {
-                    Cookies.set('_fbc',genereateFbc(),  { expires: expires,path: '../../../../../',domain: domain });
+                    Cookies.set('_fbc',genereateFbc(),  { expires: expires,path: '../',domain: domain });
                 }
                 // initialize pixel
                 options.facebook.pixelIds.forEach(function (pixelId) {
