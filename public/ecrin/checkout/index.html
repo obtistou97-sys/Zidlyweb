@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Commander – Écrin</title>
+<link href="../brand-logo.svg" rel="icon" type="image/svg+xml"/>
+<style>
+:root{--ink:#222;--muted:#777;--line:#e6e6e6;--accent:#b8860b;--bg:#fff;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.5}
+img{max-width:100%}
+a{color:inherit}
+.zc-header{max-width:1120px;margin:0 auto;padding:28px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}
+.zc-header img.logo{height:54px;width:auto;display:block}
+.zc-header a.back{color:var(--muted);text-decoration:none;font-size:14px}
+.zc-header a.back:hover{color:var(--accent)}
+.zc-wrap{max-width:1120px;margin:36px auto 60px;padding:0 20px}
+.zc-wrap h1{font-size:30px;margin:0 0 24px;font-weight:600}
+.zc-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
+@media(max-width:860px){.zc-grid{grid-template-columns:1fr}}
+.zc-panel{border:1px solid var(--line);border-radius:8px;padding:24px;background:#fff}
+.zc-panel h2{font-size:18px;margin:0 0 18px;font-weight:600}
+.zc-field{margin-bottom:14px}
+.zc-field label{display:block;font-size:13px;margin-bottom:6px;color:#444}
+.zc-field label .req{color:#b32d2e}
+.zc-field input,.zc-field textarea{width:100%;border:1px solid #ccc;border-radius:4px;padding:10px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.zc-field textarea{min-height:80px;resize:vertical}
+.zc-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.zc-2col{grid-template-columns:1fr}}
+.zc-table{width:100%;border-collapse:collapse;font-size:14px}
+.zc-table th,.zc-table td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.zc-table th{font-weight:600;color:#444}
+.zc-table .total th,.zc-table .total td{border-bottom:none;border-top:2px solid #333;font-size:16px;font-weight:700}
+.zc-table .muted{color:var(--muted);font-size:13px}
+.zc-product{display:flex;gap:12px;align-items:flex-start}
+.zc-product img{width:56px;height:76px;object-fit:cover;border:1px solid var(--line);border-radius:3px;flex:none}
+.zc-product-name{font-weight:600}
+.zc-variation{color:var(--muted);font-size:12px;margin-top:3px}
+.zc-note{background:#f7f7f7;border-left:3px solid var(--accent);padding:12px 14px;font-size:13px;color:#555;margin:0 0 18px}
+.zc-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.zc-btn{display:inline-block;border:none;border-radius:4px;padding:12px 18px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;background:var(--accent);color:#fff}
+.zc-btn.secondary{background:#eee;color:#333}
+.zc-status{font-size:13px;color:var(--muted);margin:0}
+.zc-footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--muted);font-size:13px}
+.zc-footer p{margin:0}
+.zc-footer a{color:var(--muted);text-decoration:none}
+.zc-footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body class="woocommerce-checkout">
+<header class="zc-header">
+  <a href="../index.html" aria-label="Écrin – Accueil"><img class="logo" src="../brand-logo.svg" alt="Écrin"/></a>
+  <a class="back" href="../index.html">← Retour à la boutique</a>
+</header>
+<main class="zc-wrap">
+  <h1>Commander</h1>
+  <p class="zc-note">Récapitulatif de votre commande. Cette page est une copie statique : aucun paiement ni traitement n’est effectué ici.</p>
+  <div class="zc-grid">
+    <section class="zc-panel">
+      <h2>Détails de facturation</h2>
+      <form id="zc-checkout-form" novalidate>
+        <div class="zc-2col">
+          <div class="zc-field"><label for="fn">Prénom</label><input id="fn" name="firstname" autocomplete="given-name"/></div>
+          <div class="zc-field"><label for="ln">Nom <span class="req">*</span></label><input id="ln" name="lastname" autocomplete="family-name" required/></div>
+        </div>
+        <div class="zc-field"><label for="co">Société <span class="muted">(facultatif)</span></label><input id="co" name="company" autocomplete="organization"/></div>
+        <div class="zc-field"><label for="ad">Adresse <span class="req">*</span></label><input id="ad" name="address" autocomplete="street-address" required/></div>
+        <div class="zc-2col">
+          <div class="zc-field"><label for="cp">Code postal <span class="req">*</span></label><input id="cp" name="postcode" autocomplete="postal-code" required/></div>
+          <div class="zc-field"><label for="vi">Ville <span class="req">*</span></label><input id="vi" name="city" autocomplete="address-level2" required/></div>
+        </div>
+        <div class="zc-field"><label for="ph">Téléphone <span class="req">*</span></label><input id="ph" name="phone" autocomplete="tel" required/></div>
+        <div class="zc-field"><label for="em">Adresse e-mail <span class="req">*</span></label><input id="em" name="email" type="email" autocomplete="email" required/></div>
+        <div class="zc-field"><label for="no">Notes de commande <span class="muted">(facultatif)</span></label><textarea id="no" name="notes"></textarea></div>
+      </form>
+    </section>
+    <section class="zc-panel">
+      <h2>Votre commande</h2>
+      <table class="zc-table">
+        <thead><tr><th>Produit</th><th>Prix</th><th>Qté</th><th>Total</th></tr></thead>
+        <tbody id="zc-order-items"></tbody>
+        <tfoot>
+          <tr><th>Sous-total</th><td></td><td></td><td id="zc-subtotal">—</td></tr>
+          <tr><th>Livraison</th><td></td><td></td><td>À confirmer</td></tr>
+          <tr class="total"><th>Total</th><td></td><td></td><td id="zc-order-total">—</td></tr>
+        </tfoot>
+      </table>
+      <div class="zc-actions">
+        <button class="zc-btn" type="button" id="zc-review-btn">Vérifier ma commande</button>
+        <a class="zc-btn secondary" href="../index.html">Continuer mes achats</a>
+      </div>
+      <p class="zc-status" id="zc-status"></p>
+    </section>
+  </div>
+</main>
+<footer class="zc-footer"><p>Copyright © 2026 Écrin Crée par <a href="https://zidlyweb.site" target="_blank" rel="noopener">ZiDLYWEB</a></p></footer>
+<script>
+(function () {
+  var DATA = {"p":{"1650":{"title":"Ensemble de deux pièce Couverture de passeport","price":null,"image":""},"1662":{"title":"Ensemble de pyjama 3 pièce","price":2800,"image":"../wp-content/uploads/2025/05/1000012281-600x800.jpg.webp"},"1802":{"title":"Ensemble de pyjama avec décoration en dentelle","price":4200,"image":"../wp-content/uploads/2025/07/1000013178-600x794.jpg.webp"},"1222":{"title":"Ensemble de Pyjama décolleté en V","price":3900,"image":"../wp-content/uploads/2025/05/IMG_1770-600x787.jpeg.webp"},"1627":{"title":"Ensemble de Pyjama décolleté en V","price":3800,"image":"../wp-content/uploads/2025/05/1000012222-600x800.jpg.webp"},"1567":{"title":"Ensemble de Pyjama Floral","price":3900,"image":"../wp-content/uploads/2025/05/1000012184-1-600x800.jpg.webp"},"1717":{"title":"Ensemble de pyjama Imprimé cerises","price":3800,"image":"../wp-content/uploads/2025/05/1000012318-600x794.jpg.webp"},"1655":{"title":"Ensemble Jupe et Top Floral","price":3500,"image":"../wp-content/uploads/2025/05/1000012273-600x800.jpg.webp"},"1614":{"title":"Ensemble jupe portefeuille","price":3600,"image":"../wp-content/uploads/2025/05/1000012210-600x795.jpg"},"1696":{"title":"Escarpins à talon Violet","price":4500,"image":"../wp-content/uploads/2025/05/1000012310-2-600x796.jpg.webp"},"1782":{"title":"Espadrilles plates avec décoration à bordure","price":3500,"image":"../wp-content/uploads/2025/07/1000013168-600x794.jpg.webp"},"1704":{"title":"Robe DAZY en jean","price":4200,"image":"../wp-content/uploads/2025/05/1000012317-600x800.jpg.webp"},"1635":{"title":"Protecteur de chargeur de téléphone en forme de nœud papillon","price":null,"image":""},"1639":{"title":"Protecteur de chargeur et De Câble de données en forme de cœur rose","price":null,"image":""},"1723":{"title":"Pyjama Cerises","price":3800,"image":"../wp-content/uploads/2025/05/1000012327-600x799.jpg.webp"},"1230":{"title":"Pyjama floral 3 pièce","price":3900,"image":"../wp-content/uploads/2025/05/IMG_1763-600x791.jpeg.webp"},"1737":{"title":"Pyjama papillon","price":3800,"image":"../wp-content/uploads/2025/05/1000012480-600x799.jpg.webp"},"1247":{"title":"Robe Courte à manches longues Floral","price":4900,"image":"../wp-content/uploads/2025/05/IMG_1663-600x793.jpeg.webp"},"1764":{"title":"Robe DAZY","price":4900,"image":"../wp-content/uploads/2025/06/1000012711-600x784.jpg.webp"},"1786":{"title":"Robe de lingerie sexy","price":3800,"image":"../wp-content/uploads/2025/07/1000013173-600x799.jpg.webp"},"1710":{"title":"Robe élégante Noir","price":3200,"image":"../wp-content/uploads/2025/05/1000012323-600x729.jpg"},"1239":{"title":"Robe vintage en dentelle floral","price":3800,"image":"../wp-content/uploads/2025/05/IMG_1759-600x787.jpeg.webp"},"1621":{"title":"Robe Floral","price":3600,"image":"../wp-content/uploads/2025/05/1000012206-600x795.jpg.webp"},"1810":{"title":"Robe mi-longue à fines bretelles Floral","price":4200,"image":"../wp-content/uploads/2025/07/1000013185-600x799.jpg.webp"},"1589":{"title":"Robe Soleia","price":4200,"image":"../wp-content/uploads/2025/05/1000012199-600x783.jpg.webp"},"1606":{"title":"Robe Soleia","price":4500,"image":"../wp-content/uploads/2025/05/1000012220-600x777.jpg.webp"},"1581":{"title":"Robe Soleia Nude","price":4200,"image":"../wp-content/uploads/2025/05/1000012190-600x793.jpg.webp"},"1793":{"title":"Sandales compensé","price":3900,"image":"../wp-content/uploads/2025/07/1000013175-600x795.jpg.webp"},"1775":{"title":"Sandales plates d’été","price":2800,"image":"../wp-content/uploads/2025/07/1000013172-600x782.jpg.webp"}},"v":{"1663":{"pid":"1662","title":"Ensemble de pyjama 3 pièce","price":2800,"image":"../wp-content/uploads/2025/05/1000012281-600x800.jpg.webp","attrs":{"taille":"xl"}},"1803":{"pid":"1802","title":"Ensemble de pyjama avec décoration en dentelle","price":4200,"image":"../wp-content/uploads/2025/07/1000013178-600x794.jpg.webp","attrs":{"taille":"m"}},"1804":{"pid":"1802","title":"Ensemble de pyjama avec décoration en dentelle","price":4200,"image":"../wp-content/uploads/2025/07/1000013178-600x794.jpg.webp","attrs":{"taille":"l"}},"1223":{"pid":"1222","title":"Ensemble de Pyjama décolleté en V","price":4500,"image":"../wp-content/uploads/2025/05/IMG_1770-600x787.jpeg.webp","attrs":{"taille":"l"}},"1225":{"pid":"1222","title":"Ensemble de Pyjama décolleté en V","price":3900,"image":"../wp-content/uploads/2025/05/IMG_1770-600x787.jpeg.webp","attrs":{"taille":"m"}},"1226":{"pid":"1222","title":"Ensemble de Pyjama décolleté en V","price":3900,"image":"../wp-content/uploads/2025/05/IMG_1770-600x787.jpeg.webp","attrs":{"taille":"xl"}},"1628":{"pid":"1627","title":"Ensemble de Pyjama décolleté en V","price":3800,"image":"../wp-content/uploads/2025/05/1000012222-600x800.jpg.webp","attrs":{"taille":"m"}},"1629":{"pid":"1627","title":"Ensemble de Pyjama décolleté en V","price":3800,"image":"../wp-content/uploads/2025/05/1000012222-600x800.jpg.webp","attrs":{"taille":"l"}},"1572":{"pid":"1567","title":"Ensemble de Pyjama Floral","price":3900,"image":"../wp-content/uploads/2025/05/1000012184-1-600x800.jpg.webp","attrs":{"taille":"m"}},"1573":{"pid":"1567","title":"Ensemble de Pyjama Floral","price":3900,"image":"../wp-content/uploads/2025/05/1000012184-1-600x800.jpg.webp","attrs":{"taille":"l"}},"1574":{"pid":"1567","title":"Ensemble de Pyjama Floral","price":3900,"image":"../wp-content/uploads/2025/05/1000012184-1-600x800.jpg.webp","attrs":{"taille":"xl"}},"1718":{"pid":"1717","title":"Ensemble de pyjama Imprimé cerises","price":3800,"image":"../wp-content/uploads/2025/05/1000012318-600x794.jpg.webp","attrs":{"taille":"m"}},"1656":{"pid":"1655","title":"Ensemble Jupe et Top Floral","price":3500,"image":"../wp-content/uploads/2025/05/1000012273-600x800.jpg.webp","attrs":{"taille":"m"}},"1615":{"pid":"1614","title":"Ensemble jupe portefeuille","price":3600,"image":"../wp-content/uploads/2025/05/1000012210-600x795.jpg","attrs":{"taille":"m"}},"1616":{"pid":"1614","title":"Ensemble jupe portefeuille","price":3600,"image":"../wp-content/uploads/2025/05/1000012210-600x795.jpg","attrs":{"taille":"l"}},"1697":{"pid":"1696","title":"Escarpins à talon Violet","price":4500,"image":"../wp-content/uploads/2025/05/1000012310-2-600x796.jpg.webp","attrs":{"taille":"38"}},"1783":{"pid":"1782","title":"Espadrilles plates avec décoration à bordure","price":3500,"image":"../wp-content/uploads/2025/07/1000013168-600x794.jpg.webp","attrs":{"attribute_pointure":"37"}},"1784":{"pid":"1782","title":"Espadrilles plates avec décoration à bordure","price":3500,"image":"../wp-content/uploads/2025/07/1000013168-600x794.jpg.webp","attrs":{"attribute_pointure":"38"}},"1705":{"pid":"1704","title":"Robe DAZY en jean","price":4200,"image":"../wp-content/uploads/2025/05/1000012317-600x800.jpg.webp","attrs":{"taille":"m"}},"1724":{"pid":"1723","title":"Pyjama Cerises","price":3800,"image":"../wp-content/uploads/2025/05/1000012327-600x799.jpg.webp","attrs":{"taille":"m"}},"1231":{"pid":"1230","title":"Pyjama floral 3 pièce","price":3900,"image":"../wp-content/uploads/2025/05/IMG_1763-600x791.jpeg.webp","attrs":{"taille":"l"}},"1232":{"pid":"1230","title":"Pyjama floral 3 pièce","price":3900,"image":"../wp-content/uploads/2025/05/IMG_1763-600x791.jpeg.webp","attrs":{"taille":"m"}},"1233":{"pid":"1230","title":"Pyjama floral 3 pièce","price":3900,"image":"../wp-content/uploads/2025/05/IMG_1763-600x791.jpeg.webp","attrs":{"taille":"s"}},"1234":{"pid":"1230","title":"Pyjama floral 3 pièce","price":3900,"image":"../wp-content/uploads/2025/05/IMG_1763-600x791.jpeg.webp","attrs":{"taille":"xl"}},"1738":{"pid":"1737","title":"Pyjama papillon","price":3800,"image":"../wp-content/uploads/2025/05/1000012480-600x799.jpg.webp","attrs":{"taille":"m"}},"1739":{"pid":"1737","title":"Pyjama papillon","price":3800,"image":"../wp-content/uploads/2025/05/1000012480-600x799.jpg.webp","attrs":{"taille":"l"}},"1740":{"pid":"1737","title":"Pyjama papillon","price":3800,"image":"../wp-content/uploads/2025/05/1000012480-600x799.jpg.webp","attrs":{"taille":"xl"}},"1248":{"pid":"1247","title":"Robe Courte à manches longues Floral","price":4900,"image":"../wp-content/uploads/2025/05/IMG_1663-600x793.jpeg.webp","attrs":{"taille":"s"}},"1249":{"pid":"1247","title":"Robe Courte à manches longues Floral","price":4900,"image":"../wp-content/uploads/2025/05/IMG_1663-600x793.jpeg.webp","attrs":{"taille":"m"}},"1250":{"pid":"1247","title":"Robe Courte à manches longues Floral","price":4900,"image":"../wp-content/uploads/2025/05/IMG_1663-600x793.jpeg.webp","attrs":{"taille":"l"}},"1251":{"pid":"1247","title":"Robe Courte à manches longues Floral","price":4900,"image":"../wp-content/uploads/2025/05/IMG_1663-600x793.jpeg.webp","attrs":{"taille":"xl"}},"1765":{"pid":"1764","title":"Robe DAZY","price":4900,"image":"../wp-content/uploads/2025/06/1000012711-600x784.jpg.webp","attrs":{"taille":"m"}},"1787":{"pid":"1786","title":"Robe de lingerie sexy","price":3800,"image":"../wp-content/uploads/2025/07/1000013173-600x799.jpg.webp","attrs":{"taille":"m"}},"1788":{"pid":"1786","title":"Robe de lingerie sexy","price":3800,"image":"../wp-content/uploads/2025/07/1000013173-600x799.jpg.webp","attrs":{"taille":"l"}},"1711":{"pid":"1710","title":"Robe élégante Noir","price":3200,"image":"../wp-content/uploads/2025/05/1000012323-600x729.jpg","attrs":{"taille":"l-xl"}},"1712":{"pid":"1710","title":"Robe élégante Noir","price":3200,"image":"../wp-content/uploads/2025/05/1000012323-600x729.jpg","attrs":{"taille":"s-m"}},"1240":{"pid":"1239","title":"Robe vintage en dentelle floral","price":3800,"image":"../wp-content/uploads/2025/05/IMG_1759-600x787.jpeg.webp","attrs":{"taille":"l"}},"1241":{"pid":"1239","title":"Robe vintage en dentelle floral","price":3800,"image":"../wp-content/uploads/2025/05/IMG_1759-600x787.jpeg.webp","attrs":{"taille":"m"}},"1622":{"pid":"1621","title":"Robe Floral","price":3600,"image":"../wp-content/uploads/2025/05/1000012206-600x795.jpg.webp","attrs":{"taille":"m"}},"1623":{"pid":"1621","title":"Robe Floral","price":3600,"image":"../wp-content/uploads/2025/05/1000012206-600x795.jpg.webp","attrs":{"taille":"l"}},"1811":{"pid":"1810","title":"Robe mi-longue à fines bretelles Floral","price":4200,"image":"../wp-content/uploads/2025/07/1000013185-600x799.jpg.webp","attrs":{"taille":"m"}},"1812":{"pid":"1810","title":"Robe mi-longue à fines bretelles Floral","price":4200,"image":"../wp-content/uploads/2025/07/1000013185-600x799.jpg.webp","attrs":{"taille":"l"}},"1813":{"pid":"1810","title":"Robe mi-longue à fines bretelles Floral","price":4200,"image":"../wp-content/uploads/2025/07/1000013185-600x799.jpg.webp","attrs":{"taille":"xl"}},"1590":{"pid":"1589","title":"Robe Soleia","price":4200,"image":"../wp-content/uploads/2025/05/1000012199-600x783.jpg.webp","attrs":{"taille":"m"}},"1591":{"pid":"1589","title":"Robe Soleia","price":4200,"image":"../wp-content/uploads/2025/05/1000012199-600x783.jpg.webp","attrs":{"taille":"l"}},"1607":{"pid":"1606","title":"Robe Soleia","price":4500,"image":"../wp-content/uploads/2025/05/1000012220-600x777.jpg.webp","attrs":{"taille":"m"}},"1608":{"pid":"1606","title":"Robe Soleia","price":4500,"image":"../wp-content/uploads/2025/05/1000012220-600x777.jpg.webp","attrs":{"taille":"l"}},"1582":{"pid":"1581","title":"Robe Soleia Nude","price":4200,"image":"../wp-content/uploads/2025/05/1000012190-600x793.jpg.webp","attrs":{"taille":"m"}},"1583":{"pid":"1581","title":"Robe Soleia Nude","price":4200,"image":"../wp-content/uploads/2025/05/1000012190-600x793.jpg.webp","attrs":{"taille":"l"}},"1794":{"pid":"1793","title":"Sandales compensé","price":3900,"image":"../wp-content/uploads/2025/07/1000013175-600x795.jpg.webp","attrs":{"attribute_pointure":"37"}},"1795":{"pid":"1793","title":"Sandales compensé","price":3900,"image":"../wp-content/uploads/2025/07/1000013175-600x795.jpg.webp","attrs":{"attribute_pointure":"38"}},"1796":{"pid":"1793","title":"Sandales compensé","price":3900,"image":"../wp-content/uploads/2025/07/1000013175-600x795.jpg.webp","attrs":{"attribute_pointure":"40"}},"1776":{"pid":"1775","title":"Sandales plates d’été","price":2800,"image":"../wp-content/uploads/2025/07/1000013172-600x782.jpg.webp","attrs":{"attribute_pointure":"37"}},"1777":{"pid":"1775","title":"Sandales plates d’été","price":2800,"image":"../wp-content/uploads/2025/07/1000013172-600x782.jpg.webp","attrs":{"attribute_pointure":"38"}},"1778":{"pid":"1775","title":"Sandales plates d’été","price":2800,"image":"../wp-content/uploads/2025/07/1000013172-600x782.jpg.webp","attrs":{"attribute_pointure":"39"}}}};
+  var qs = new URLSearchParams(window.location.search);
+  var vid = qs.get('variation_id') || '';
+  var pid = qs.get('add-to-cart') || qs.get('product_id') || '';
+  var item = DATA.v[vid] || DATA.p[pid] || {};
+  var attrs = Object.assign({}, item.attrs || {});
+  qs.forEach(function (value, key) {
+    if (key.indexOf('attribute_') === 0) attrs[key.replace('attribute_pa_', '').replace('attribute_', '')] = value;
+  });
+  var qty = parseInt(qs.get('quantity') || '1', 10) || 1;
+  var price = Number(item.price) || 0;
+  var name = item.title || (pid || vid ? 'Produit' : 'Votre panier est vide');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function money(n) { return new Intl.NumberFormat('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}).format(n) + ' د.ج'; }
+  var attrText = Object.keys(attrs).map(function (k) { return esc(k) + ' : ' + esc(attrs[k]); }).join(' · ');
+  var img = item.image ? '<img src="' + esc(item.image) + '" alt="' + esc(name) + '"/>' : '';
+  document.getElementById('zc-order-items').innerHTML =
+    '<tr><td><div class="zc-product">' + img + '<div><div class="zc-product-name">' + esc(name) + '</div>' +
+    (attrText ? '<div class="zc-variation">' + attrText + '</div>' : '') +
+    (vid ? '<div class="zc-variation">Référence variation : ' + esc(vid) + '</div>' : '') +
+    '</div></div></td><td>' + (price ? money(price) : '—') + '</td><td>' + qty + '</td><td>' + (price ? money(price * qty) : '—') + '</td></tr>';
+  var total = price ? money(price * qty) : '—';
+  document.getElementById('zc-subtotal').textContent = total;
+  document.getElementById('zc-order-total').textContent = total;
+  document.getElementById('zc-review-btn').addEventListener('click', function () {
+    var f = document.getElementById('zc-checkout-form');
+    var missing = [].filter.call(f.querySelectorAll('[required]'), function (el) { return !el.value.trim(); });
+    var status = document.getElementById('zc-status');
+    if (missing.length) { status.textContent = 'Veuillez renseigner les champs obligatoires.'; return; }
+    status.textContent = (pid || vid)
+      ? ('Commande prête : ' + qty + ' × ' + name + '. Le paiement n’est pas disponible sur cette copie statique.')
+      : 'Aucun produit sélectionné. Le paiement n’est pas disponible sur cette copie statique.';
+  });
+})();
+</script>
+</body>
+</html>
