@@ -60,6 +60,12 @@
 			return selected;
 		},
 		swatchesOptions: ( getForm, getFormData ) => {
+			// No usable variation data: `false` when the variation count is above the ajax threshold (WooCommerce looks
+			// variations up via ajax), or a string/null when the JSON can't be parsed. Skip out-of-stock marking so
+			// options stay selectable and one bad product can't break the rest of the page.
+			if ( ! Array.isArray( getFormData ) ) {
+				return;
+			}
 			const getTdAvoidCurrent = getForm
 				.find( 'td' )
 				.not( '.disable-to-select' );
@@ -111,6 +117,13 @@
 			let hasThisSwatch;
 			for ( let index = 0; index < getFormData.length; index++ ) {
 				const productVariations = getFormData[ index ];
+				if (
+					! productVariations ||
+					'object' !== typeof productVariations.attributes ||
+					null === productVariations.attributes
+				) {
+					continue;
+				}
 				const { attributes, is_in_stock } = productVariations;
 				const passedInRaw = SW.checkInPreRawData(
 					getSelectedOptions,
