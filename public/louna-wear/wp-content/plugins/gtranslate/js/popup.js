@@ -1,4 +1,4 @@
-﻿(function(){if(!(document.currentScript instanceof HTMLScriptElement))return;
+(function(){if(!(document.currentScript instanceof HTMLScriptElement))return;
     var gt = window.gtranslateSettings || {};
     gt = gt[document.currentScript.getAttribute('data-gt-widget-id')] || gt;
 
@@ -34,7 +34,7 @@
     var widget_code = '<!-- GTranslate: https://gtranslate.com -->';
     var widget_css = custom_css;
 
-    flags_location += (flag_style=='3d'?flag_size:'svg')+'../';
+    flags_location += (flag_style=='3d'?flag_size:'svg')+'/';
     var flag_ext = flag_style=='3d'?'.png':'.svg';
 
     // helper functions
@@ -63,8 +63,8 @@
         var href = '#';
 
         if(url_structure == 'sub_directory') {
-            var gt_request_uri = (document.currentScript.getAttribute('data-gt-orig-url') || (location.pathname.startsWith('../'+current_lang+'../') && '../'+location.pathname.split('../').slice(2).join('../') || location.pathname)) + location.search + location.hash;
-            href = (lang == default_language) && location.protocol+'//'+location.hostname+gt_request_uri || location.protocol+'//'+location.hostname+'../'+lang+gt_request_uri;
+            var gt_request_uri = (document.currentScript.getAttribute('data-gt-orig-url') || (location.pathname.startsWith('/'+current_lang+'/') && '/'+location.pathname.split('/').slice(2).join('/') || location.pathname)) + location.search + location.hash;
+            href = (lang == default_language) && location.protocol+'//'+location.hostname+gt_request_uri || location.protocol+'//'+location.hostname+'/'+lang+gt_request_uri;
         } else if(url_structure == 'sub_domain') {
             var gt_request_uri = (document.currentScript.getAttribute('data-gt-orig-url') || location.pathname) + location.search + location.hash;
             var domain = document.currentScript.getAttribute('data-gt-orig-domain') || location.hostname;
