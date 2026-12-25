@@ -447,7 +447,7 @@ var wc_cart_fragments_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_u
 <div class="elementor-element elementor-element-68234b5 e-con-full e-flex e-con e-parent" data-element_type="container" data-id="68234b5">
 <div class="elementor-element elementor-element-4827381 elementor-widget elementor-widget-video" data-element_type="widget" data-id="4827381" data-settings='{"video_type":"hosted","autoplay":"yes","play_on_mobile":"yes","loop":"yes","mute":"yes"}' data-widget_type="video.default">
 <div class="e-hosted-video elementor-wrapper elementor-open-inline">
-<video autoplay="" class="elementor-video" controlslist="nodownload" loop="" muted="muted" playsinline="" poster="./wp-content/uploads/2026/01/image00002-scaled.jpeg.webp" src="./wp-content/uploads/2026/01/IMG_2269-2.mov"></video>
+<video autoplay="" class="elementor-video" controlslist="nodownload" loop="" muted="muted" playsinline="" preload="auto" poster="./wp-content/uploads/2026/01/image00002-scaled.jpeg.webp" src="./wp-content/uploads/2026/01/IMG_2269-2.mov"></video>
 </div>
 </div>
 </div>
@@ -1256,6 +1256,31 @@ var wpforms_settings = {"val_required":"Ce champ est n\u00e9cessaire","val_email
 })();
 </script>
 
+<script data-zidly-hero-autoplay>
+(function(){
+  var v = document.querySelector('.elementor-widget-video video.elementor-video') || document.querySelector('video.elementor-video');
+  if (!v) return;
+  v.muted = true;
+  v.defaultMuted = true;
+  v.playsInline = true;
+  v.setAttribute('muted', '');
+  v.setAttribute('playsinline', '');
+  v.setAttribute('preload', 'auto');
+  var tries = 0;
+  function start(){
+    if (!v.paused) return;
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){});
+  }
+  ['loadedmetadata','loadeddata','canplay','canplaythrough','playing'].forEach(function(ev){ v.addEventListener(ev, start); });
+  window.addEventListener('load', start);
+  start();
+  var iv = setInterval(function(){
+    if (!v.paused || ++tries > 40) { clearInterval(iv); return; }
+    start();
+  }, 500);
+})();
+</script>
 </body>
 </html>
 <!-- Page cached by LiteSpeed Cache 7.7 on 2026-12-17 21:59:08 -->
