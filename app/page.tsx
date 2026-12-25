@@ -41,7 +41,7 @@ const fadeUp = {
 };
 
 const serviceIcons = [Globe, Code2, ShoppingCart, Search];
-const WHATSAPP_LINK = "https://wa.me/213558823254";
+const WHATSAPP_LINK = "https://zidlyweb.site/#contact";
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center gap-2 rounded-sm border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">

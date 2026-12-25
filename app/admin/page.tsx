@@ -392,7 +392,7 @@ export default function AdminPage() {
                             </a>
                           )}
                           {lead.phone && (
-                            <a href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener noreferrer" className="mt-0.5 block text-sm text-green-400 hover:underline">
+                            <a href={'https://zidlyweb.site/#contact'} target="_blank" rel="noopener noreferrer" className="mt-0.5 block text-sm text-green-400 hover:underline">
                               {lead.phone}
                             </a>
                           )}
